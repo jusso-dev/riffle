@@ -305,8 +305,13 @@ internal sealed class TdsConnection : IAsyncDisposable
 
     private async Task SendAsync(byte kind, ReadOnlyMemory<byte> message, CancellationToken cancellationToken)
     {
-        await _stream.WriteAsync(Packets(kind, message.Span), cancellationToken);
-        await _stream.FlushAsync(cancellationToken);
+        // Each packet goes on its own. SQL Server ends the connection when two come in one piece of encrypted data.
+        var packets = Packets(kind, message.Span);
+        for (var at = 0; at < packets.Length; at += PacketLength)
+        {
+            await _stream.WriteAsync(packets.AsMemory(at, Math.Min(PacketLength, packets.Length - at)), cancellationToken);
+            await _stream.FlushAsync(cancellationToken);
+        }
     }
 
     /// <summary>Splits a message into packets, each with a header, of which the last says that it is.</summary>

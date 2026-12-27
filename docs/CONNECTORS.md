@@ -307,6 +307,8 @@ The address looks like `sqlserver://sql01.example.gov.au:1433/`. For a named ins
 
 **Leaves out** columns that use Always Encrypted. Where a mask or a security policy may keep something from Riffle's account, the table is listed as read in part. Riffle cannot sign in with a Windows or Entra account.
 
+Tested against Azure SQL Edge, which has the engine of SQL Server 2019. `scripts/test-sql-server.sh` repeats the test in a container. It has not been tested against Azure SQL Database.
+
 **Not yet tried** on a real SQL Server. It was built from the published protocol, and tested with an independent program that speaks it.
 
 ### MongoDB

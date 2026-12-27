@@ -117,6 +117,21 @@ public sealed class SqlServerConnectorTests
         Assert.DoesNotContain(server.Asked, static q => q.Contains("FROM sys.databases", StringComparison.Ordinal));
     }
 
+    /// <summary>
+    /// A table can have a thousand columns, and a question about it then takes many packets. Only a real server minds how
+    /// they are sent, which <see cref="SqlServerLiveTests"/> tries.
+    /// </summary>
+    [Fact]
+    public async Task LongQuestion_ReachesTheServerWhole()
+    {
+        var question = $"SELECT {string.Join(", ", Enumerable.Range(0, 3_000).Select(static i => $"[column {i}]"))} FROM dbo.wide";
+        using var server = new FakeSqlServer((_, sql) => sql == question ? [["whole"]] : []);
+        await using var connection = await TdsConnection.OpenAsync("127.0.0.1", server.Port, true, "riffle", FakeSqlServer.Password, null, CancellationToken.None);
+        var answer = new List<string?[]>();
+        await foreach (var row in connection.AskAsync(question, CancellationToken.None)) answer.Add(row);
+        Assert.Equal("whole", Assert.Single(answer)[0]);
+    }
+
     [Fact]
     public async Task ConnectionTest_SaysWhatIsWrong()
     {
