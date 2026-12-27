@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <AssemblyName>Riffle.Core</AssemblyName>
+    <RootNamespace>Riffle.Core</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- The console and the server call everything by the same names. -->
+    <EmbeddedResource Include="..\..\frontend\src\names.json" LogicalName="names.json" />
+    <InternalsVisibleTo Include="Riffle.Tests" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,4 @@
+employee_id,full_name,state,tfn,bsb,account_number,supplier_abn
+EMP-1001,Alex Mercer,ACT,865 414 088,062-000,10482931,51 824 753 556
+EMP-1002,Priya Nair,NSW,123 456 782,032-000,20938471,53 004 085 616
+EMP-1003,Lachlan Reid,VIC,865 414 088,083-004,33491820,51 824 753 556

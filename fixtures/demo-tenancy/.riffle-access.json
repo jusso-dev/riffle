@@ -1,0 +1,63 @@
+{
+  "repositoryName": "Agency Shared Network Drive (Canberra NAS)",
+  "managed": false,
+  "encrypted": false,
+  "declaredClassification": "OFFICIAL",
+  "principals": [
+    {
+      "id": "local:group:corp-all-staff",
+      "displayName": "AD Group: AU-Agency-All-Staff",
+      "type": "group",
+      "broadScope": true,
+      "memberIds": [
+        "local:user:claire.barton@agency.gov.au",
+        "local:user:david.kim@agency.gov.au"
+      ],
+      "memberCount": 310
+    },
+    {
+      "id": "local:user:claire.barton@agency.gov.au",
+      "displayName": "Claire Barton (HR Payroll Officer)",
+      "type": "user",
+      "email": "claire.barton@agency.gov.au"
+    },
+    {
+      "id": "local:user:david.kim@agency.gov.au",
+      "displayName": "David Kim (IT Support)",
+      "type": "user",
+      "email": "david.kim@agency.gov.au"
+    },
+    {
+      "id": "local:guest:auditor@external-firm.com.au",
+      "displayName": "External Review Contractor",
+      "type": "external-guest",
+      "email": "auditor@external-firm.com.au",
+      "external": true
+    }
+  ],
+  "repositoryGrants": [
+    {
+      "id": "nas-grant-allstaff",
+      "principalId": "local:group:corp-all-staff",
+      "principalName": "AD Group: AU-Agency-All-Staff",
+      "principalType": "group",
+      "permission": "read",
+      "mechanism": "group-acl",
+      "summary": "SMB network share readable by AU-Agency-All-Staff (310 members)"
+    }
+  ],
+  "pathGrants": {
+    "exports": [
+      {
+        "id": "nas-grant-exports-external",
+        "principalId": "local:guest:auditor@external-firm.com.au",
+        "principalName": "External Review Contractor",
+        "principalType": "external-guest",
+        "permission": "read",
+        "mechanism": "external-share",
+        "external": true,
+        "summary": "SFTP drop directory shared with external contractor"
+      }
+    ]
+  }
+}

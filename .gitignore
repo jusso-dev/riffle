@@ -1,0 +1,17 @@
+.env
+.env.local
+bin/
+obj/
+publish/
+node_modules/
+frontend/node_modules/
+frontend/dist/
+dist/
+target/
+data/
+*.db
+*.db-wal
+*.db-shm
+*.log
+.DS_Store
+coverage/

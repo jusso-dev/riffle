@@ -1,0 +1,45 @@
+services:
+  riffle:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: riffle-dspm:local
+    container_name: riffle-sovereign-dspm
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:${RIFFLE_PORT:-8787}:8787"
+    # Settings and connector secrets, such as RIFFLE_M365_CLIENT_SECRET. Copy .env.example to start.
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      RIFFLE_HOST: "0.0.0.0"
+      RIFFLE_PORT: "8787"
+      RIFFLE_DB_PATH: "/data/riffle.db"
+      RIFFLE_WEB_DIST: "/app/frontend/dist"
+      RIFFLE_DEMO_FIXTURES: "/scan-target"
+      RIFFLE_ORG_NAME: "${RIFFLE_ORG_NAME:-}"
+      RIFFLE_API_KEY: "${RIFFLE_API_KEY:-}"
+      RIFFLE_READONLY_API_KEY: "${RIFFLE_READONLY_API_KEY:-}"
+      RIFFLE_ALLOW_UNAUTHENTICATED_NON_LOOPBACK: "${RIFFLE_ALLOW_UNAUTHENTICATED_NON_LOOPBACK:-true}"
+      RIFFLE_BOOTSTRAP_DEMO: "${RIFFLE_BOOTSTRAP_DEMO:-true}"
+      AWS_REGION: "${AWS_REGION:-ap-southeast-2}"
+    volumes:
+      - riffle_data:/data
+      - ./fixtures/demo-tenancy:/scan-target:ro
+    read_only: true
+    tmpfs:
+      - /tmp:size=64m,noexec,nosuid
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    healthcheck:
+      test: ["CMD", "/app/Riffle.Server", "healthcheck"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+
+volumes:
+  riffle_data:

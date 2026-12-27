@@ -1,0 +1,19 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Data.Sqlite" Version="11.0.1" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Riffle.Core\Riffle.Core.csproj" />
+    <ProjectReference Include="..\Riffle.Classifiers\Riffle.Classifiers.csproj" />
+    <ProjectReference Include="..\Riffle.Connectors\Riffle.Connectors.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="Riffle.Tests" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Include="Assets/ibm-plex-sans.woff2" LogicalName="ibm-plex-sans.woff2" />
+  </ItemGroup>
+</Project>

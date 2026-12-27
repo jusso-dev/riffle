@@ -1,0 +1,12 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Riffle.Core/Riffle.Core.csproj" />
+    <Project Path="src/Riffle.Classifiers/Riffle.Classifiers.csproj" />
+    <Project Path="src/Riffle.Connectors/Riffle.Connectors.csproj" />
+    <Project Path="src/Riffle.Engine/Riffle.Engine.csproj" />
+    <Project Path="src/Riffle.Server/Riffle.Server.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Riffle.Tests/Riffle.Tests.csproj" />
+  </Folder>
+</Solution>

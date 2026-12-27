@@ -1,0 +1,71 @@
+/* Riffle design tokens. Every colour, font and radius on a screen comes from here. See design.md. */
+@theme {
+  /* Surfaces and text, tinted towards the brand's river teal. */
+  --color-paper: oklch(97.4% 0.005 205);
+  --color-surface: oklch(99.7% 0.001 205);
+  --color-sunken: oklch(96.2% 0.006 205);
+  --color-rule: oklch(90.2% 0.008 205);
+  --color-rule-strong: oklch(65% 0.016 210);
+  --color-ink: oklch(24% 0.022 215);
+  --color-ink-2: oklch(37% 0.02 213);
+  --color-muted: oklch(47% 0.02 212);
+
+  /* The brand. Used for links, the selected item and the main action, and for nothing that means risk. */
+  --color-accent: oklch(44% 0.079 208);
+  --color-accent-strong: oklch(35% 0.064 210);
+  --color-accent-soft: oklch(95.4% 0.018 200);
+  --color-accent-rule: oklch(84% 0.045 200);
+  --color-signal: oklch(82% 0.1 193);
+  --color-brand: oklch(37.5% 0.062 210);
+  --color-brand-found: oklch(64% 0.107 198);
+  --color-focus: oklch(56% 0.12 212);
+
+  /* The side rail, and commands to copy. */
+  --color-deep: oklch(26.5% 0.038 213);
+  --color-deep-2: oklch(32.5% 0.044 212);
+  --color-deep-rule: oklch(37% 0.036 212);
+  --color-on-deep: oklch(97% 0.006 200);
+  --color-on-deep-2: oklch(84% 0.016 205);
+  --color-on-deep-muted: oklch(73% 0.024 207);
+
+  /* What a result means. Each has a text, a solid, a soft and a rule colour. */
+  --color-danger: oklch(47% 0.175 27);
+  --color-danger-solid: oklch(55% 0.2 27);
+  --color-danger-soft: oklch(96% 0.018 22);
+  --color-danger-rule: oklch(87% 0.055 22);
+  --color-high: oklch(50% 0.135 47);
+  --color-high-solid: oklch(68% 0.165 50);
+  --color-high-soft: oklch(96.4% 0.023 62);
+  --color-high-rule: oklch(87% 0.07 62);
+  --color-warn: oklch(45% 0.088 78);
+  --color-warn-solid: oklch(80% 0.145 86);
+  --color-warn-soft: oklch(97% 0.03 92);
+  --color-warn-rule: oklch(87% 0.085 90);
+  --color-ok: oklch(43% 0.088 158);
+  --color-ok-solid: oklch(60% 0.12 158);
+  --color-ok-soft: oklch(96.4% 0.024 160);
+  --color-ok-rule: oklch(86% 0.06 160);
+  --color-idle: oklch(72% 0.014 210);
+
+  /* Protective markings, in the colours the PSPF prefers (Release 2026, Table 4). */
+  --color-mark-top-secret: oklch(50% 0.195 27);
+  --color-mark-secret: oklch(80% 0.1 24);
+  --color-mark-protected: oklch(46% 0.15 257);
+  --color-mark-sensitive: oklch(89% 0.155 97);
+  --color-mark-official: oklch(88% 0.007 210);
+
+  --font-sans: "Plex Sans", ui-sans-serif, "Segoe UI", "Helvetica Neue", sans-serif;
+  --font-mono: "Plex Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+
+  --text-2xs: 0.6875rem;
+  --text-2xs--line-height: 1rem;
+  --text-xs: 0.78125rem;
+  --text-xs--line-height: 1.125rem;
+
+  --radius-sm: 2px;
+  --radius-md: 4px;
+  --radius-lg: 5px;
+  --radius-xl: 6px;
+
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+}

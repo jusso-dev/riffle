@@ -1,0 +1,4 @@
+# Temporary backup exported from legacy build agent
+AWS_ACCESS_KEY_ID=AKIA3X9Q7M2N4P8R6T1W
+aws_secret_access_key=k9P3mX7qR2vT8wZ4bN6cF1hJ5dL0yS9uA3eG7iK2
+GITHUB_TOKEN=ghp_A9b8C7d6E5f4G3h2J1k0L9m8N7p6Q5r4S3t2

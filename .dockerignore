@@ -1,0 +1,16 @@
+bin/
+obj/
+**/bin/
+**/obj/
+publish/
+frontend/node_modules/
+frontend/dist/
+.git
+.env
+.env.local
+data/
+*.db
+*.db-wal
+*.db-shm
+*.log
+.DS_Store

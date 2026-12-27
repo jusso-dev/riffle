@@ -1,0 +1,8 @@
+PROTECTED // CABINET // AUSTEO
+X-Protective-Marking: VER=2018.4, NS=gov.au, SEC=PROTECTED, CAVEAT=SH:CABINET, ACCESS=Personal-Privacy
+
+Briefing Note: Sovereign Hosting Readiness Assessment
+Applicant Medicare Sample: 2428 77910 1/2
+SA Driver Licence: S482910
+ACT Driver Licence: 0192837465
+Supplier ABN: 51 824 753 556

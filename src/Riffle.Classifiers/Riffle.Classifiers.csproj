@@ -1,0 +1,35 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <InternalsVisibleTo Include="Riffle.Tests" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Riffle.Core\Riffle.Core.csproj" />
+  </ItemGroup>
+
+  <!--
+    Derives ClassifierRuleset.Version from the classifier sources. Incremental scans reuse earlier
+    classifications only when this value matches, so improved detection rules always reach files
+    that have not changed since the previous scan.
+  -->
+  <Target Name="GenerateClassifierRulesetVersion" BeforeTargets="BeforeCompile;CoreCompile">
+    <ItemGroup>
+      <RulesetSource Include="$(MSBuildProjectDirectory)\*.cs" />
+    </ItemGroup>
+    <GetFileHash Files="@(RulesetSource)" Algorithm="SHA256" HashEncoding="hex">
+      <Output TaskParameter="Items" ItemName="RulesetSourceHash" />
+    </GetFileHash>
+    <Hash ItemsToHash="@(RulesetSourceHash->'%(Filename):%(FileHash)')">
+      <Output TaskParameter="HashResult" PropertyName="ClassifierRulesetHash" />
+    </Hash>
+    <PropertyGroup>
+      <ClassifierRulesetFile>$(IntermediateOutputPath)ClassifierRuleset.g.cs</ClassifierRulesetFile>
+    </PropertyGroup>
+    <WriteLinesToFile File="$(ClassifierRulesetFile)" Overwrite="true" WriteOnlyWhenDifferent="true"
+      Lines="namespace Riffle.Classifiers%3B;public static class ClassifierRuleset { public const string Version = &quot;$(ClassifierRulesetHash.Substring(0, 16).ToLowerInvariant())&quot;%3B }" />
+    <ItemGroup>
+      <Compile Include="$(ClassifierRulesetFile)" />
+      <FileWrites Include="$(ClassifierRulesetFile)" />
+    </ItemGroup>
+  </Target>
+</Project>
