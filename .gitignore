@@ -10,6 +10,7 @@ dist/
 target/
 data/
 *.db
+!tests/Riffle.Tests/Documents/app.db
 *.db-wal
 *.db-shm
 *.log
