@@ -1,0 +1,47 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:03.880
+[Instrumental music]
+Who can open your payroll file?
+
+00:00:03.900 --> 00:00:06.220
+Anyone with the link.
+
+00:00:06.240 --> 00:00:10.800
+Riffle. Self-hosted data security for Australia.
+
+00:00:10.910 --> 00:00:15.570
+One read-only scan covers SharePoint,
+Amazon S3, Azure Blob and file shares.
+
+00:00:15.590 --> 00:00:20.240
+Riffle flags a critical risk.
+A payroll file has a public link.
+
+00:00:20.260 --> 00:00:24.910
+Riffle checks tax file numbers
+and saves masked examples.
+
+00:00:24.940 --> 00:00:29.590
+The access map traces an anonymous link
+to the payroll file in SharePoint.
+
+00:00:29.610 --> 00:00:34.270
+Remove the link. Keep the file.
+Your team decides what to change.
+
+00:00:34.290 --> 00:00:37.340
+A signed report shows the board
+what needs attention.
+
+00:00:37.350 --> 00:00:40.480
+An offline check verifies the signature
+against a trusted signer.
+
+00:00:40.520 --> 00:00:43.890
+Riffle. Keep the scan inside your environment.
+
+00:00:43.900 --> 00:00:46.740
+A Jusso Dev project.
+github.com/jusso-dev/riffle
+[Music fades]

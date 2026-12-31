@@ -11,6 +11,10 @@ Riffle finds sensitive Australian data in your storage, shows who can reach it, 
 - **Relates findings to obligations** in the Privacy Act, PSPF, ISM, APRA standards and nine other frameworks, with citations checked against the published text.
 - **Says what it could not see.** A source that cannot be read is never reported as clean.
 
+[![Who can open your payroll file? Play the 47-second Riffle film](docs/film/cover.png)](https://films.middler.io/riffle)
+
+[Watch the 47-second film](https://films.middler.io/riffle) to see how Riffle traces a public SharePoint link to a payroll file and shows your team how to restrict access. [Download the film and captions](docs/film/README.md).
+
 ## What it looks like
 
 Each finding says where the item is, what it holds, who can get in and how to fix it. Values are always masked.
